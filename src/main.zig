@@ -1,12 +1,15 @@
 const std = @import("std");
 const Io = std.Io;
 
+const day1 = @import("day1.zig");
+
 const Error = error{
     MissingDay,
     InvalidDay,
 };
 
 pub fn main(init: std.process.Init) !void {
+    const io = init.io;
     const alloc = init.arena.allocator();
     const args = try init.minimal.args.toSlice(alloc);
     if (args.len < 2) {
@@ -18,7 +21,7 @@ pub fn main(init: std.process.Init) !void {
     };
 
     switch (day) {
-        1 => std.debug.print("Day 1!\n", .{}),
+        1 => try day1.run(io, alloc),
         else => return Error.InvalidDay,
     }
 }
